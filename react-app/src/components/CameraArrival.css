@@ -1,0 +1,147 @@
+/* Camera & Flash Effect Styles */
+.camera-container {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: black;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.camera-container.fadeOut {
+  opacity: 0;
+}
+
+.viewfinder {
+  width: 80%;
+  height: 80%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
+}
+
+.viewfinder::before,
+.viewfinder::after,
+.viewfinder-corner-tl,
+.viewfinder-corner-tr,
+.viewfinder-corner-bl,
+.viewfinder-corner-br {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 4px solid white;
+}
+
+.viewfinder-corner-tl { top: -4px; left: -4px; border-right: 0; border-bottom: 0; }
+.viewfinder-corner-tr { top: -4px; right: -4px; border-left: 0; border-bottom: 0; }
+.viewfinder-corner-bl { bottom: -4px; left: -4px; border-right: 0; border-top: 0; }
+.viewfinder-corner-br { bottom: -4px; right: -4px; border-left: 0; border-top: 0; }
+
+.rec-light {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  color: red;
+  font-weight: bold;
+}
+
+.rec-dot {
+  width: 12px;
+  height: 12px;
+  background: red;
+  border-radius: 50%;
+  animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+
+.camera-info {
+  position: absolute;
+  bottom: 20px;
+  color: rgba(255,255,255,0.7);
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.flash-effect {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flash-effect.animate {
+  animation: flashEffectAnim 0.6s ease-out forwards;
+}
+
+@keyframes flashEffectAnim {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.shutter-top, .shutter-bottom {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: #000;
+  z-index: 10001;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+  pointer-events: none;
+}
+
+.shutter-top { top: 0; }
+.shutter-bottom { bottom: 0; }
+
+.shutter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  pointer-events: none;
+}
+
+.shutter-open .shutter-top { transform: translateY(-100%); }
+.shutter-open .shutter-bottom { transform: translateY(100%); }
+
+.reveal-content {
+  opacity: 0;
+  transform: scale(0.9) translateY(20px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-content.revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.focus-ring {
+  width: 100px;
+  height: 100px;
+  border: 2px solid rgba(0, 255, 0, 0.5);
+  border-radius: 50%;
+  position: absolute;
+  animation: focusPulseAnim 1.5s infinite;
+}
+
+@keyframes focusPulseAnim {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(1.2); opacity: 0; }
+}

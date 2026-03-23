@@ -8,7 +8,12 @@
     box-sizing: border-box;
     /* Fonte aplicada aqui para todo o projeto */
     font-family: 'Manrope', sans-serif;
-    font-weight: 700; /* Deixando a fonte padrão ainda mais forte (Bold) */
+    font-weight: 700;
+}
+
+body {
+    background: #ffffff; /* Ou mude para o tema do projeto */
+    overflow-x: hidden;
 }
 
 /* IMPORTANTE: Configuração do Canvas de Fundo */
@@ -366,7 +371,11 @@ html {
 }
 
 .footer-bottom {
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .footer-divider {
@@ -378,4 +387,57 @@ html {
 .footer-bottom p {
     font-size: 12px;
     color: #66667a;
+    margin: 0;
+}
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-legal a {
+    font-size: 12px;
+    color: #66667a;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.footer-legal a:hover {
+    color: #4f46e5;
+}
+
+.footer-legal span {
+    color: #44445a;
+    font-size: 12px;
+}
+
+/* Social buttons */
+.footer-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #a0a0b8;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.social-btn:hover {
+    background: rgba(79, 70, 229, 0.2);
+    color: #818cf8;
+    border-color: rgba(79, 70, 229, 0.4);
 }

@@ -1,0 +1,222 @@
+/* ======= HOW IT WORKS ======= */
+.hiw-section {
+  background: #ffffff;
+  padding: 90px 60px 100px;
+  position: relative;
+  z-index: 5;
+}
+
+/* ---- Header ---- */
+.hiw-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.hiw-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6366f1;
+  margin-bottom: 16px;
+}
+
+.hiw-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1.2;
+  font-family: 'Manrope', sans-serif;
+}
+
+.hiw-gradient {
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Timeline ---- */
+.hiw-timeline {
+  max-width: 1060px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Track line */
+.hiw-track {
+  position: absolute;
+  top: 27px; /* center of 54px bubble */
+  left: 27px;
+  right: 27px;
+  height: 3px;
+  background: #e5e7eb; /* Light gray for track */
+  border-radius: 3px;
+  z-index: 1;
+}
+
+.hiw-track-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+  border-radius: 3px;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+}
+
+.hiw-track-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: #9333ea;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 6px rgba(147, 51, 234, 0.15), 0 0 16px rgba(147, 51, 234, 0.4);
+  transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+/* Steps row */
+.hiw-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Single step */
+.hiw-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+/* ---- Bubble ---- */
+.hiw-bubble {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.4s ease, border-color 0.4s ease,
+    box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hiw-num {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #9ca3af;
+  font-family: 'Manrope', sans-serif;
+  transition: color 0.3s ease;
+}
+
+.hiw-step.active .hiw-bubble {
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  border-color: transparent;
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.25);
+  transform: scale(1.1);
+}
+
+.hiw-step.active .hiw-num {
+  color: #fff;
+}
+
+/* Pulse ring */
+.hiw-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  animation: hiw-pulse 2.5s ease-out infinite;
+}
+
+@keyframes hiw-pulse {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ---- Step Info ---- */
+.hiw-info {
+  opacity: 0.6; /* Increased for better visibility on white */
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.hiw-step.active .hiw-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hiw-icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.hiw-step-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111827;
+  font-family: 'Manrope', sans-serif;
+  margin-bottom: 8px;
+}
+
+.hiw-step-desc {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 180px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .hiw-section {
+    padding: 70px 24px 80px;
+  }
+
+  /* Vertical layout */
+  .hiw-track {
+    top: 27px;
+    left: 27px;
+    right: auto;
+    bottom: 27px;
+    width: 3px;
+    height: auto;
+  }
+
+  .hiw-track-fill {
+    width: 100% !important;
+    height: var(--v-fill, 0%);
+  }
+
+  .hiw-steps {
+    flex-direction: column;
+    gap: 32px;
+    padding-left: 0;
+  }
+
+  .hiw-step {
+    flex-direction: row;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .hiw-info {
+    flex: 1;
+  }
+
+  .hiw-step-desc {
+    max-width: none;
+  }
+}

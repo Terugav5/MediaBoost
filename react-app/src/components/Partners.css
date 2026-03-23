@@ -1,0 +1,146 @@
+/* ======= PARTNERS SECTION ======= */
+.partners-section {
+  background: #ffffff;
+  padding: 60px 40px;
+  border-top: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f3f4f6;
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.partners-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.partners-title {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  color: #2563eb;
+  margin-bottom: 50px;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.partners-gradient {
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.partners-track-wrapper {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  width: 100%;
+}
+
+.partners-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 6vw, 80px);
+  flex-wrap: wrap;
+}
+
+/* Base style for logos to look like grayscale images */
+.partners-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.4;
+  filter: grayscale(100%);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+  cursor: default;
+  height: 60px;
+}
+
+.partners-logo:hover {
+  opacity: 0.8;
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.logo-text {
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111827;
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+}
+
+/* Specific purely-CSS faux-logos matching the user images */
+
+/* COMPASS */
+
+/* CENTURY 21 */
+.circle-logo {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #111827;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.circle-logo .logo-text {
+  font-size: 1.4rem;
+  letter-spacing: 0;
+}
+
+/* KW KellerWilliams */
+.kw-logo {
+  align-items: flex-start;
+  text-align: left;
+}
+.kw-lg {
+  font-size: 1.6rem;
+  text-transform: lowercase;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.kw-sm {
+  font-size: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* homebrella */
+.partners-logo:nth-child(4) .logo-text {
+  text-transform: lowercase;
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -0.5px;
+  position: relative;
+}
+
+/* property minder */
+.pm-logo {
+  text-align: left;
+  line-height: 1;
+}
+.pm-bold {
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: lowercase;
+  letter-spacing: 0;
+}
+.pm-light {
+  font-size: 1.1rem;
+  font-weight: 300;
+  text-transform: lowercase;
+  letter-spacing: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .partners-track {
+    gap: 40px;
+  }
+  .partners-title {
+    margin-bottom: 40px;
+  }
+}
